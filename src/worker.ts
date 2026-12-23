@@ -1,5 +1,5 @@
 import type { D1Database } from "@cloudflare/workers-types";
-import data from "./catalog";
+import data, { review } from "./catalog";
 import { defaults, validPrefs } from "./model";
 
 export default {
@@ -31,6 +31,7 @@ export default {
         );
       return respond({
         data,
+        review,
         revision: row?.revision ?? 0,
         prefs: row ? { ...defaults, ...JSON.parse(row.preferences) } : defaults,
       });

@@ -3,19 +3,22 @@ export type Strategy = "Flip" | "Rent";
 
 export type Stress = { repairs: number; downside: number };
 export const base: Stress = { repairs: 0, downside: 0 };
+export const buyingFee = (price: number) => Math.round(price * 0.02);
+export const sellingFee = (sale: number) => Math.round(sale * 0.08);
+export const annualNet = (gross: number) => Math.round(gross * 0.65);
 // A cash purchase. Round dollar components once, then derive every display from them.
 export function estimate(p: Listing, stress: Stress = base) {
   const repair = Math.round(p.repair_estimate * (1 + stress.repairs / 100));
-  const buying = Math.round(p.list_price * 0.02);
+  const buying = buyingFee(p.list_price);
   const cost = p.list_price + repair + buying;
   const sale = Math.round(p.arv_estimate * (1 - stress.downside / 100));
-  const selling = Math.round(sale * 0.08);
+  const selling = sellingFee(sale);
   const profit = sale - selling - cost;
   const rent = Math.round(
     p.rent_estimate_monthly * (1 - stress.downside / 100),
   );
   const gross = rent * 12;
-  const net = Math.round(gross * 0.65);
+  const net = annualNet(gross);
   // Minimum whole-dollar sale with sale - round(sale * .08) >= cost.
   const breakEven = Math.ceil((100 * cost - 49) / 92);
   return {
