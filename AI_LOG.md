@@ -22,6 +22,10 @@ The first generated browser test counted visible saved hearts after a reload. It
 
 A stressed Dallas listing initially showed a maximum bid even though projected repairs had risen to $32,400 against a $30,000 cap. The offer calculator now checks both limits, with a regression test that expects no viable bid in this case.
 
+## Follow-up testing
+
+A profile test encountered a conflict during rapid edits. Codex reproduced it by pausing the first save while reading its response, then saving a second property. The old code wrote the revision onto an outdated workspace object. Reading the response first and updating the latest workspace fixed the conflict. The [regression test](tests/rapid-save.mjs) checks both responses and reloads the page to verify the two saves.
+
 ## Verification
 
 The model tests include a $100,000 purchase with $20,000 repairs and $180,000 resale. Selling costs are $14,400 and purchase costs $2,000, leaving $43,600. The offer tests recompute the forward return at the computed bid and one dollar higher across 600 cases. A separate exhaustive search confirmed the portfolio optimizer for 24 combinations of objective and budget. API tests check stale writes and session isolation. Browser tests check saved picks after refresh, recap export, city filtering, journal editing and a scenario swap followed by undo. A unit test checks that the explanation still includes a displaced base candidate when the user chose different finalists.

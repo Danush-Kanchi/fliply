@@ -23,7 +23,7 @@
 | --- | --- | --- |
 | [Design decisions](#how-the-idea-evolved) | [Investment math](#how-the-numbers-work) | [Tech stack](#tech-stack) |
 | [Discovery and comparison](#from-discovery-to-a-decision) | [Personalization](#personalization) | [Cloudflare architecture](#how-fliply-uses-cloudflare) |
-| [Time Machine and portfolios](#planning-beyond-the-shortlist) | [Decision log](DECISION_LOG.md) · [Limitations](#known-limitations) | [Local setup](#run-locally) · [Tests](#verify) · [AI log](AI_LOG.md) |
+| [Time Machine and portfolios](#planning-beyond-the-shortlist) | [Data quality](#what-if-the-data-is-wrong) · [Decision log](DECISION_LOG.md) · [Limitations](#known-limitations) | [Local setup](#run-locally) · [Tests](#verify) · [AI log](AI_LOG.md) |
 
 ## The problem
 
@@ -145,6 +145,30 @@ The [Decision Journal](docs/journal.png) answers “Why did I pass on this one?�
 </p>
 
 *Read the property brief, record the questions worth asking, and review the final picks.*
+
+## What if the data is wrong?
+
+Open **Discover → Needs review (7)** to inspect seven intentionally flawed records. The [intake checks](src/quality.ts) run before ranking. The 70 original demo homes remain in the catalog, including 60 available and 10 pending. The seven review cases stay separate from the feed, map, Steal Deal benchmark and portfolio optimizer. Entering an estimate lets Maya test a hypothesis without silently promoting a flagged listing.
+
+<p align="center">
+  <a href="docs/quality.png"><img src="docs/quality.png" width="31%" alt="Q001 shows flip ROI while rent is missing"></a>
+  <a href="docs/estimates.png"><img src="docs/estimates.png" width="31%" alt="An investor replaces the original repair quote for one analysis"></a>
+  <a href="docs/search.png"><img src="docs/search.png" width="31%" alt="Mobile search with the entire focus outline visible"></a>
+</p>
+
+| Example | What Maya sees |
+| --- | --- |
+| Q001 · Missing rent | Flip ROI remains available. Enter a monthly rent to calculate the rental yield. |
+| Q002 · Missing after-repair value | Rental yield remains available. Flip ROI waits for a resale estimate. |
+| Q003 · Missing repairs | Both returns wait for a repair estimate. An explicit zero means no repairs. |
+| Q004 · Negative price | Both calculations are blocked until the source price is corrected. |
+| Q005 · Zero floor area | No price per square foot is shown. The two return calculations still work. |
+| Q006 · Unusual return | A warning prompts verification at 75% flip ROI or 20% net yield. These are demo thresholds. |
+| Q007 · Possible duplicate | The original listing ID appears for review. A repeated ID or matching normalized address, city, state and ZIP triggers the check. Unit numbers are retained. |
+
+**Try your own estimates.** Open **1238 Ash Dr → Data quality & estimates**. Change repairs from $16,000 to $30,000 and choose **Apply estimates**. At the original resale value, flip profit falls from $82,840 to $68,840. The analysis, stress test, offer ceiling, Plan B and Time Machine use the revised inputs. **Reset estimates** or closing the listing restores the source values. Saving a property saves its original ID. To remember a contractor quote, record it in the journal.
+
+The editor shows the synthetic source label, listing ID and original values next to edits. Source labels describe the demo records. Passing input checks does not verify the seller, appraisal or condition. Missing property photos use a bundled illustration. The [browser tests](tests/quality.mjs) exercise the fallback, field validation, and spacing between the sticky search header and keyboard focus ring at phone widths.
 
 ## How the numbers work
 
@@ -362,6 +386,7 @@ npm run smoke
 npm run profile
 npm run planning
 npm run review
+npm run quality
 ```
 
 | Command | What it checks |
@@ -373,6 +398,7 @@ npm run review
 | `npm run profile` | Profile setup, score explanations, spending limits and Plan B |
 | `npm run planning` | Property briefs, hold scenarios, saved portfolios and recap export |
 | `npm run review` | Map filters and label placement, journal edits and a scenario swap followed by undo |
+| `npm run quality` | Partial estimates, missing photos, focus visibility and two rapid saves during a delayed response |
 
 The Playwright suites use installed Google Chrome at 320, 390, 768 and 1360 pixels, including simulated touch. Set `APP_URL` to test another server. The [GitHub Actions workflow](.github/workflows/checks.yml) runs the suites against a local production preview on pushes and pull requests.
 

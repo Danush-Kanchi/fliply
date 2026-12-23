@@ -18,7 +18,7 @@ The original 30 listings had three housing types and no zero-repair option. I ke
 
 ## Assumptions and cuts
 
-The seed values are complete estimates. Buying costs are 2%, selling costs 8%, and rental operating costs and vacancy together consume 35%. Those assumptions should become editable for different markets. The first version leaves out live listings, accounts, financing models and automated valuations to keep the three-pick flow testable.
+The ranked catalog uses complete estimates. Seven flawed examples go to a separate review queue so incomplete and duplicate records cannot influence rankings. Estimate edits stay local to the open analysis. Buying costs are 2%, selling costs 8%, and rental operating costs and vacancy together consume 35%. Those assumptions should become editable for different markets. The first version leaves out live listings, accounts, financing models and automated valuations to keep the three-pick flow testable.
 
 ## What broke
 
