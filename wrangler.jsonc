@@ -1,0 +1,13 @@
+{
+  "name": "fliply-deals",
+  "main": "./src/worker.ts",
+  "compatibility_date": "2026-01-01",
+  "assets": { "not_found_handling": "single-page-application" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "fliply",
+      "database_id": "94e71c61-8979-43da-9e32-47337e700be8",
+    },
+  ],
+}
