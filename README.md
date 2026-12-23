@@ -1,16 +1,29 @@
-# Fliply
+<h1 align="center"><img src="public/mark.svg" width="36" alt=""> Fliply</h1>
 
-[![Verify Fliply](https://github.com/Danush-Kanchi/fliply/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/Danush-Kanchi/fliply/actions/workflows/checks.yml)
+<p align="center">
+  <strong>Ten minutes. Seventy properties. Which three deserve a closer look?</strong><br>
+  Compare flip profit and rental income, test the downside, and save your finalists.
+</p>
 
-**A property screening app for investors who have ten minutes to choose three deals worth investigating.**
+<p align="center">
+  <a href="https://fliply-deals.fliply.workers.dev/"><strong>Open Fliply ↗</strong></a> ·
+  <a href="#try-it">Try the four-home demo</a> ·
+  <a href="https://github.com/manpow/intern-build-challenge/blob/main/tracks/01-investor-marketplace.md">New Western · Track 1</a>
+</p>
 
-[Open the live app](https://fliply-deals.fliply.workers.dev/) · [New Western Track 1 · Investor Marketplace](https://github.com/manpow/intern-build-challenge/blob/main/tracks/01-investor-marketplace.md) · [Decision log](DECISION_LOG.md) · [AI log](AI_LOG.md)
+<p align="center">
+  <a href="https://github.com/Danush-Kanchi/fliply/actions/workflows/checks.yml"><img src="https://github.com/Danush-Kanchi/fliply/actions/workflows/checks.yml/badge.svg?branch=main" alt="Verify Fliply"></a>
+</p>
 
-No sign-in required. The demo uses 70 synthetic listings across 10 US markets. Saves belong to the browser you use.
+[![Fliply desktop showing the top three flip returns across the available listings](docs/desktop.png)](https://fliply-deals.fliply.workers.dev/)
 
-[Try the demo](#try-it) · [Feature decisions](#how-the-idea-evolved) · [Investment math](#how-the-numbers-work) · [Personalization](#personalization) · [Planning](#planning-beyond-the-shortlist) · [Tech stack](#tech-stack) · [Cloudflare](#how-fliply-uses-cloudflare) · [Local setup](#run-locally) · [Tests](#verify) · [AI usage](#ai-usage) · [Limitations](#known-limitations)
+**10 markets · 6 property types · 70 synthetic listings** · No sign-in required. Saves belong to the browser you use.
 
-![Fliply on desktop showing property cards, filters and estimated returns](docs/desktop.png)
+| Explore the product | Inspect the logic | Run the project |
+| --- | --- | --- |
+| [Design decisions](#how-the-idea-evolved) | [Investment math](#how-the-numbers-work) | [Tech stack](#tech-stack) |
+| [Discovery and comparison](#from-discovery-to-a-decision) | [Personalization](#personalization) | [Cloudflare architecture](#how-fliply-uses-cloudflare) |
+| [Time Machine and portfolios](#planning-beyond-the-shortlist) | [Decision log](DECISION_LOG.md) · [Limitations](#known-limitations) | [Local setup](#run-locally) · [Tests](#verify) · [AI log](AI_LOG.md) |
 
 ## The problem
 
@@ -38,7 +51,13 @@ This walkthrough works in a fresh browser session with the default **Flip** stra
 
 **Why the swap?** Birch starts with a $42,000 repair estimate, twice Willow’s $21,000. The same 20% overrun adds $8,400 to Birch and $4,200 to Willow. After the resale cut, Willow clears the target by a narrow margin. The app evaluates the unrounded return before displaying it to one decimal place.
 
-[See the comparison](docs/changes.png) · [See the phone layout](docs/mobile.png)
+<p align="center">
+  <a href="docs/map.png"><img width="31%" src="docs/map.png" alt="Explore ten markets by median flip ROI"></a>
+  <a href="docs/mobile.png"><img width="31%" src="docs/mobile.png" alt="Swipe through available properties"></a>
+  <a href="docs/changes.png"><img width="31%" src="docs/changes.png" alt="See Willow replace Birch after the stress test"></a>
+</p>
+
+*Explore a market, save homes, then see which ones survive the stress test. Select any screenshot to enlarge it.*
 
 ## How the idea evolved
 
@@ -76,6 +95,16 @@ The map uses approximate city centers because the addresses are synthetic. Bundl
 
 The original idea was to flag listings with a high ROI. A fixed threshold could put a badge on nearly every card in a strong market. **Steal Deal** is the only promotional badge, and it has two tests.
 
+```mermaid
+flowchart LR
+    A["60 available homes"] -->|"Top 5%"| B["3 candidates"]
+    B --> C{"Meets target and caps<br/>under stress?"}
+    C -->|Yes| D["Steal Deal"]
+    C -->|No| E["Slot stays empty"]
+    style D fill:#007953,color:#ffffff,stroke:#005a40
+    style E fill:#fff1dc,color:#804000,stroke:#d68b35
+```
+
 1. Rank **all available listings** by the active strategy’s unrounded return. Break ties by listing ID. Reserve the top 5%, rounded down. Today’s 60 available homes produce three slots.
 2. Recalculate those candidates with 20% higher repairs and 10% lower resale value or rent. Each must still meet the investor’s target and fit their spending limits. Defaults are 20% flip ROI and 8% net rental yield.
 
@@ -109,6 +138,14 @@ The [Decision Journal](docs/journal.png) answers “Why did I pass on this one?�
 
 [Fliply Wrapped](docs/wrapped.png) turns the current workspace into a short recap. Open it from Shortlist, Compare or Portfolio to review patterns that are hard to see one swipe at a time. It counts each current save and pass once, includes ties for the most-saved market, highlights the strongest saved return for the active strategy and shows the finalists. **Save recap** creates a [PNG](docs/recap-example.png) in the browser. Journal notes stay out of the image.
 
+<p align="center">
+  <a href="docs/brief.png"><img width="31%" src="docs/brief.png" alt="Read three strengths and one caution"></a>
+  <a href="docs/journal.png"><img width="31%" src="docs/journal.png" alt="Record inspection questions and a target offer"></a>
+  <a href="docs/wrapped.png"><img width="31%" src="docs/wrapped.png" alt="Review the finalists in Fliply Wrapped"></a>
+</p>
+
+*Read the property brief, record the questions worth asking, and review the final picks.*
+
 ## How the numbers work
 
 The [investment model](src/investment.ts) assumes a cash purchase. It rounds individual dollar costs to whole dollars and keeps full precision for return comparisons. Buying and selling costs are fixed demo assumptions. The investor can change the return targets and stress scenarios.
@@ -135,9 +172,27 @@ Under the default stress case, **923 Birch Ave** has a $194,000 asking price and
 
 [Plan B](docs/plan-b.png) checks both exits at list price with the same repair overrun and percentage drop applied to resale and rent. Each strategy has its own target. For **5206 Magnolia Quay**, an immediate resale loses $18,940 at base estimates, while renting yields 8.1%. Under stress, yield falls to 7.1%. Switching strategies preserves the scenario. [Plan B logic](src/MatchInfo.tsx)
 
+<details>
+<summary>See a worked example on screen · 754 Mesquite Dr</summary>
+
+At a 20% repair overrun and 10% resale price drop, the offer ceiling is $211,765 without spending caps. With a $30,000 repair cap, the same home needs $32,400 in repairs. The second screen shows why a lower purchase price cannot fix that constraint.
+
+<p align="center">
+  <img src="docs/offer.png" width="40%" alt="Stress test and maximum bid without a repair cap">
+  <img src="docs/plan-b.png" width="40%" alt="Plan B with the stressed repair budget exceeded">
+</p>
+
+</details>
+
 ## Personalization
 
-[Profile setup](docs/setup.png) · [Personalized feed](docs/personalized.png) · [Scoring code](src/profile.ts)
+<p align="center">
+  <a href="docs/setup.png"><img width="31%" src="docs/setup.png" alt="Select an investment goal"></a>
+  <a href="docs/personalized.png"><img width="31%" src="docs/personalized.png" alt="Browse listings ranked by investor fit"></a>
+  <a href="docs/match.png"><img width="31%" src="docs/match.png" alt="Inspect the match score and preview a different goal"></a>
+</p>
+
+*Choose a goal, browse the personalized feed, then open a match score to see what influenced it.* [Scoring code](src/profile.ts)
 
 Choose **Personalize** to set a goal, risk tolerance, targets, budget and holding period. Flipper starts in Flip, Landlord in Rent. Other goals start in Rent for holds over five years and Flip otherwise. You can switch at any time.
 
@@ -187,6 +242,8 @@ For **1238 Ash Dr**, the five-year base case produces $79,560 of cumulative net 
 ### Portfolio Builder
 
 Maya’s three favorite homes might all compete for the same cash. The [Portfolio Builder](docs/portfolio.png) answers a separate question. Which combination of whole properties fits one shared budget?
+
+[![Portfolio Builder showing the allocation for a $500,000 budget](docs/portfolio.png)](docs/portfolio.png)
 
 Try **$500,000** with the full inventory, no passes and no profile limits. Each row is a separate run.
 
@@ -251,8 +308,8 @@ Vite builds the HTML, JavaScript and CSS. Workers Static Assets serves those fil
 The screenshots below come from a [production browser test](tests/smoke.mjs) at a phone width of 390 pixels. On the left, a new session starts with 60 available properties. On the right, the same session has saved four homes and reloaded the page. Three of those homes appear in Compare.
 
 <p align="center">
-  <img src="docs/mobile.png" width="265" alt="Fliply on Cloudflare showing the mobile swipe deck with 60 available properties">
-  <img src="docs/cloudflare-compare.png" width="265" alt="Compare after reload showing four saved homes and three finalists">
+  <img src="docs/mobile.png" width="36%" alt="Fliply on Cloudflare showing the mobile swipe deck with 60 available properties">
+  <img src="docs/cloudflare-compare.png" width="36%" alt="Compare after reload showing four saved homes and three finalists">
 </p>
 
 #### 2. Load the catalog and workspace
