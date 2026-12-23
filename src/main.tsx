@@ -47,6 +47,8 @@ import "./planning.css";
 import { DecisionJournal } from "./Journal";
 import { MarketMap } from "./Markets";
 import "./review.css";
+import "./quality.css";
+import { ReviewQueue } from "./EstimatePanel";
 
 const tabs = [
   ["Discover", Compass],
@@ -66,7 +68,7 @@ function App() {
   );
   const [search, setSearch] = useState("");
   const [modal, setModal] = useState<
-    "filters" | "help" | "passed" | "search" | "profile" | "wrapped"
+    "quality" | "filters" | "help" | "passed" | "search" | "profile" | "wrapped"
   >();
   const [portfolioGoal, setPortfolioGoal] = useState<Objective>();
   const [selected, inspect] = useState<Listing>();
@@ -192,7 +194,18 @@ function App() {
     </div>
   );
   return (
-    <>
+    <div
+      onErrorCapture={(e) => {
+        const el = e.target;
+        if (
+          el instanceof HTMLImageElement &&
+          el.getAttribute("src")?.startsWith("/homes/")
+        ) {
+          el.src = "/fallback.svg";
+          el.alt = "Photo unavailable";
+        }
+      }}
+    >
       <header>
         <div className="wrap bar">
           <button
@@ -378,6 +391,14 @@ function App() {
             <div>
               {count} {count === 1 ? "property" : "properties"}
               {swiping ? " left" : discover ? "" : " saved"}
+              {discover && workspace.review?.length > 0 && (
+                <button
+                  className="link review-link"
+                  onClick={() => setModal("quality")}
+                >
+                  Needs review ({workspace.review.length})
+                </button>
+              )}
               {filtered && discover && (
                 <button className="link" onClick={reset}>
                   Clear filters <X size={14} />
@@ -533,6 +554,12 @@ function App() {
           }}
         />
       )}
+      {modal === "quality" && (
+        <ReviewQueue
+          items={workspace.review}
+          close={() => setModal(undefined)}
+        />
+      )}
       {modal === "filters" && (
         <Modal title="Filters" close={() => setModal(undefined)}>
           <div className="filter-form">
@@ -674,7 +701,7 @@ function App() {
           )}
         </div>
       )}
-    </>
+    </div>
   );
 }
 createRoot(document.getElementById("root")!).render(<App />);

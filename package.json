@@ -17,7 +17,8 @@
     "preview": "vite preview",
     "profile": "node tests/profile.mjs",
     "planning": "node tests/planning.mjs",
-    "review": "node tests/review.mjs"
+    "review": "node tests/review.mjs",
+    "quality": "node tests/quality.mjs && node tests/rapid-save.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",

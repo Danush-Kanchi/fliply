@@ -1,3 +1,4 @@
+import { Estimates } from "./EstimatePanel";
 import { stealDealPercent, stealDeals, type StealDeal } from "./profile";
 import { Brief, TimeMachine } from "./TimeMachine";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -406,7 +407,7 @@ export function Analysis({
   profile,
   showScore,
   history,
-  p,
+  p: original,
   strategy,
   saved,
   toggle,
@@ -428,7 +429,9 @@ export function Analysis({
         : "Flip"
       : strategy,
   );
-  const deal = stealDeals(sample, mode, profile).get(p.id);
+  const [p, apply] = useState(original);
+  const modified = p !== original;
+  const deal = !modified && stealDeals(sample, mode, profile).get(p.id);
   const [timeline, showTimeline] = useState(false);
   const [stress, setStress] = useState(
     portfolioGoal === "Stress resilience" ? stressCase : base,
@@ -497,6 +500,17 @@ export function Analysis({
             target.
           </span>
         </section>
+      )}
+      <Estimates
+        active={p}
+        original={original}
+        apply={apply}
+        modified={modified}
+      />
+      {modified && (
+        <p className="muted">
+          Your estimates are active. Saving keeps the source listing.
+        </p>
       )}
       <MatchInfo
         showScore={showScore}

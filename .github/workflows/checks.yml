@@ -28,3 +28,4 @@ jobs:
           npm run profile
           npm run planning
           npm run review
+          npm run quality

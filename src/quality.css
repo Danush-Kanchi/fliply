@@ -1,0 +1,140 @@
+dialog {
+  scroll-padding-block: 90px;
+}
+dialog :is(input, select, textarea, button, summary) {
+  scroll-margin-block: 10px;
+}
+dialog .find {
+  margin-top: 6px;
+}
+dialog .find input {
+  width: 0;
+  font-size: 16px;
+}
+.find:focus-within,
+.select:focus-within {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+.modal-top h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.modal-top .circle {
+  flex-shrink: 0;
+}
+.modal-body > .sticky {
+  margin-top: 6px;
+}
+dialog .segment button:focus-visible {
+  outline-offset: -3px;
+}
+.quality {
+  padding: 12px;
+  margin: 12px 0;
+  background: #f5faf7;
+  border: 1px solid #d3e5dc;
+  border-radius: 14px;
+  font-size: 14px;
+}
+.quality summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--green);
+  cursor: pointer;
+  font-weight: 700;
+}
+.quality summary::after {
+  content: "+";
+  margin-left: auto;
+  font-size: 18px;
+}
+.quality[open] summary::after {
+  content: "−";
+}
+.quality label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(100px, 40%);
+  gap: 8px;
+  align-items: center;
+  margin: 14px 0;
+  font-weight: 600;
+}
+.quality small {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+}
+.quality input,
+.review-select {
+  min-width: 0;
+  width: 100%;
+  padding: 9px;
+  border-radius: 9px;
+  border: 1px solid #bccfc5;
+  background: white;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+}
+.quality .line {
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.quality-buttons button {
+  flex: 1;
+  padding: 6px;
+  font-size: 13px;
+}
+.results .review-link {
+  font-size: 13px;
+  margin-left: 10px;
+}
+.results > div {
+  flex-wrap: wrap;
+}
+.results .link {
+  white-space: nowrap;
+}
+@media (max-width: 540px) {
+  .results > div {
+    row-gap: 0;
+  }
+  .results .review-link {
+    order: 2;
+    flex-basis: 100%;
+    text-align: left;
+  }
+
+  .results .review-link {
+    display: block;
+    margin: 0;
+  }
+  .results > button {
+    flex-shrink: 0;
+  }
+}
+
+.review-select {
+  margin-bottom: 16px;
+}
+.review-select + h3 + p {
+  margin: 5px 0 12px;
+}
+.quality p {
+  margin: 8px 0;
+}
+.quality .quality-buttons {
+  margin-top: 16px;
+}
+.quality .quality-buttons button {
+  min-width: 95px;
+}
+.modal-top
+  + :is(.filter-form, .journal-form, .line, .segment, .quality, details, form) {
+  margin-top: 6px;
+}
+dialog :is(.sticky, .modal-top) {
+  isolation: isolate;
+}
