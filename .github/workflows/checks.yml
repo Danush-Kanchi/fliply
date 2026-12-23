@@ -1,0 +1,30 @@
+name: Verify Fliply
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      WRANGLER_SEND_METRICS: "false"
+      APP_URL: http://127.0.0.1:4173
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run db
+      - run: npm run build
+      - name: Test the production bundle
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort &
+          curl -fsS --retry 10 --retry-delay 1 --retry-connrefused "$APP_URL" >/dev/null
+          npm run api
+          npm run smoke
+          npm run profile
+          npm run planning
+          npm run review
