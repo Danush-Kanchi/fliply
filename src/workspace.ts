@@ -1,7 +1,13 @@
+import type { ReviewItem } from "./quality";
 import { useEffect, useRef, useState } from "react";
 import type { Listing, Prefs } from "./model";
 
-type Workspace = { data: Listing[]; prefs: Prefs; revision: number };
+type Workspace = {
+  review: ReviewItem[];
+  data: Listing[];
+  prefs: Prefs;
+  revision: number;
+};
 export function useWorkspace() {
   const [workspace, setWorkspace] = useState<Workspace>();
   const [error, setError] = useState("");
@@ -47,7 +53,9 @@ export function useWorkspace() {
           break;
         }
         if (!res.ok) throw Error();
-        current.current.revision = (await res.json()).revision;
+        // An edit can replace current.current while the response body is read.
+        const ack = await res.json();
+        current.current.revision = ack.revision;
         if (current.current.prefs === sent) break;
       }
     } catch {
