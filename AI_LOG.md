@@ -1,6 +1,6 @@
 # How I built Fliply with Codex
 
-[Live app](https://fliply-deals.fliply.workers.dev/) · [Video walkthrough](https://drive.google.com/file/d/1c5k_qvkur_MJ1e-DkzjOtKfSruHMPEAK/view?usp=sharing) · [Decision log](DECISION_LOG.md)
+[Live app](https://fliply-deals.fliply.workers.dev/) · [Video walkthrough](https://drive.google.com/file/d/1T0Axd_hZwAARVyEJ_CaiD_KK5ntnoZ5q/view?usp=sharing) · [Decision log](DECISION_LOG.md)
 
 I chose Track 1 because I wanted to see if an investor could browse homes as easily as scrolling through a social feed and still explain why three homes made the shortlist. I asked Codex to compare the tracks with two constraints in mind. I wanted room to design my own experience, and I needed to ship without paid subscriptions.
 

@@ -9,7 +9,7 @@ Send all of this in one message or form submission. Check every box first.
 - [x] [Live deployment](https://fliply-deals.fliply.workers.dev/)
 - [x] No demo login required
 - [x] [Public GitHub repository](https://github.com/Danush-Kanchi/fliply)
-- [x] [Video walkthrough](https://drive.google.com/file/d/1c5k_qvkur_MJ1e-DkzjOtKfSruHMPEAK/view?usp=sharing)
+- [x] [Video walkthrough](https://drive.google.com/file/d/1T0Axd_hZwAARVyEJ_CaiD_KK5ntnoZ5q/view?usp=sharing)
 - [ ] AI interaction history, export or share link, for every AI tool used
 - [x] [AI log](../AI_LOG.md)
 - [x] [Decision log](../DECISION_LOG.md)
