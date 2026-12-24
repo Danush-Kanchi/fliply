@@ -1,20 +1,29 @@
-# AI log
+# How I built Fliply with Codex
 
-## Tools used
+[Live app](https://fliply-deals.fliply.workers.dev/) · [Video walkthrough](https://drive.google.com/file/d/1c5k_qvkur_MJ1e-DkzjOtKfSruHMPEAK/view?usp=sharing) · [Decision log](DECISION_LOG.md)
 
-OpenAI Codex helped compare approaches, inspect the seed data, implement the React and Worker application, and run Node and Playwright tests. Browser screenshots and test output guided revisions. No model runs in the deployed application.
+I chose Track 1 because I wanted to see if an investor could browse homes as easily as scrolling through a social feed and still explain why three homes made the shortlist. I asked Codex to compare the tracks with two constraints in mind. I wanted room to design my own experience, and I needed to ship without paid subscriptions.
 
-## Three prompts that shaped the product
+## Product decisions I made
 
-1. Compare all three tracks against the applicant’s experience, creativity and zero-subscription constraint. The answer explored several architectures. The implementation uses a local dataset and a single cloud provider.
-2. Could property discovery feel as easy and lively as swiping a social feed? This led to swipe, pass recovery and a head-to-head comparison.
-3. How could the feed reflect a preference for high profits versus a more cautious long-term investment? The profile now separates goals, risk, horizon and hard budget limits.
+- **Make discovery feel familiar.** The first feature list felt generic to me. I suggested a swipeable feed inspired by Instagram and Tinder. For a property decision, an accidental pass matters, so the flow includes undo and a grid for finding a home again.
+- **Ask what the investor wants.** I questioned whether someone chasing a higher flip profit should see the same picks as someone seeking long-term rental income. That led to separate strategies and a profile for risk tolerance, time horizon and budget. I also asked for three strengths and one drawback so Maya could see a reason to hesitate before saving.
+- **Keep one badge meaningful.** I proposed Steal Deal and rejected adding more labels because a badge on every card would lose its value. I set the cutoff at the top 5%. With 60 available listings, that leaves at most three candidates before the [additional checks](README.md#why-steal-deal-stays-rare).
+- **Make a decision easy to revisit.** I asked for the Decision Journal, the map and “What Changed My Top Three?” so Maya could revisit her reasoning when assumptions changed. I also chose the Investment Time Machine, Portfolio Builder and Fliply Wrapped to explore outcomes across time and across properties.
 
-## Additional features
+## What I caught after CI passed
 
-Danush requested a decision journal, an explanation of changes to the top three and a map. Codex implemented a browser-specific journal, a comparison that separates manual picks from return rankings and an offline map using city centers.
+The [earlier build passed CI](https://github.com/Danush-Kanchi/fliply/actions/runs/51348982105). When I reviewed the mobile search dialog, I noticed that the green focus outline was cut off along the top of the input. I shared a screenshot and asked Codex to check other dialogs for the same problem. The [UI fix](https://github.com/Danush-Kanchi/fliply/commit/d8326cc) adjusted focus spacing and wrapping. The [browser checks](tests/quality.mjs) cover widths from 320 to 1360 pixels.
 
-Codex drafted 40 more synthetic records for the requested inventory expansion. Tests check original IDs, photos, distinct property types and outcomes under both strategies. An initial map layout placed St. Louis and Memphis labels on top of each other on small screens. Moving the Memphis label below its point fixed the overlap, and a browser test checks the label bounds.
+I also went back to the four open questions in the challenge. Could Maya explain the ranking, compare the right numbers, handle incomplete data and trust the result enough to act? I asked for another implementation pass. One concrete outcome was **Needs review**. A missing rent estimate leaves the flip calculation usable, while missing repair costs block both strategies. Maya can try her own estimates without changing the original data or silently moving a flagged home into the rankings.
+
+## How I used Codex
+
+Codex inspected the seed data, implemented the React and Worker application, drafted 40 additional synthetic listings, wrote and ran Node and Playwright tests, and deployed the app. The running app uses explicit formulas and requires no AI service.
+
+The automated checks below verify how the formulas behave on synthetic examples. The [financial assumptions](README.md#known-limitations) still need independent market evidence before use in a real investment.
+
+An initial map layout placed St. Louis and Memphis labels on top of each other on small screens. Moving the Memphis label below its point fixed the overlap, and a browser test checks the label bounds.
 
 ## What the AI got wrong
 
@@ -34,12 +43,8 @@ The model tests include a $100,000 purchase with $20,000 repairs and $180,000 re
 
 Codex deployed the app with Wrangler. The first deployment reported the preview database ID. Removing the preview override and redeploying bound the Worker to the intended D1 database. Once HTTPS was active, live checks verified the 70 listings, static assets, persistence and session isolation.
 
-## Human decisions
-
-Danush proposed the swipe-based discovery experience, challenged the initial generic feature list, set the no-paid-subscription constraint and selected Track 1. Implementation and automated verification used Codex. Personal review of the assumptions and walkthrough remains pending.
-
 ## Full history
 
 The application was built and deployed before the first Git commit. Codex then organized the existing files into commits by feature, added the project to GitHub and checked the resulting CI runs. The commit timestamps record when the files were committed. The conversation documents the original order of development.
 
-Pending the conversation export or share link. This summary does not replace the required history.
+This is a summary of the collaboration. The full conversation export is a separate submission item.

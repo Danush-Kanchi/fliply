@@ -7,6 +7,7 @@
 
 <p align="center">
   <a href="https://fliply-deals.fliply.workers.dev/"><strong>Open Fliply ↗</strong></a> ·
+  <a href="https://drive.google.com/file/d/1c5k_qvkur_MJ1e-DkzjOtKfSruHMPEAK/view?usp=sharing">Watch the walkthrough</a> ·
   <a href="#try-it">Try the four-home demo</a> ·
   <a href="https://github.com/manpow/intern-build-challenge/blob/main/tracks/01-investor-marketplace.md">New Western · Track 1</a>
 </p>
@@ -410,7 +411,7 @@ One error illustrates why the tests matter. An earlier calculator suggested a bi
 
 [AI log](AI_LOG.md) · [Decision log](DECISION_LOG.md) · [Submission checklist](docs/submission.md)
 
-The full AI interaction history and video walkthrough links are pending.
+[Video walkthrough](https://drive.google.com/file/d/1c5k_qvkur_MJ1e-DkzjOtKfSruHMPEAK/view?usp=sharing) · The full AI interaction history is a separate submission item.
 
 ## Known limitations
 
