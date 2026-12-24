@@ -10,7 +10,7 @@ Send all of this in one message or form submission. Check every box first.
 - [x] No demo login required
 - [x] [Public GitHub repository](https://github.com/Danush-Kanchi/fliply)
 - [x] [Video walkthrough](https://drive.google.com/file/d/1T0Axd_hZwAARVyEJ_CaiD_KK5ntnoZ5q/view?usp=sharing)
-- [ ] AI interaction history, export or share link, for every AI tool used
+- [x] [Codex interaction history](../AI_TRANSCRIPT.md)
 - [x] [AI log](../AI_LOG.md)
 - [x] [Decision log](../DECISION_LOG.md)
 - [ ] Start and end time of the 24 hours, with timezone

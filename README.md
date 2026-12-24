@@ -411,7 +411,7 @@ One error illustrates why the tests matter. An earlier calculator suggested a bi
 
 [AI log](AI_LOG.md) · [Decision log](DECISION_LOG.md) · [Submission checklist](docs/submission.md)
 
-[Video walkthrough](https://drive.google.com/file/d/1T0Axd_hZwAARVyEJ_CaiD_KK5ntnoZ5q/view?usp=sharing) · The full AI interaction history is a separate submission item.
+[Video walkthrough](https://drive.google.com/file/d/1T0Axd_hZwAARVyEJ_CaiD_KK5ntnoZ5q/view?usp=sharing) · [AI conversation transcript](AI_TRANSCRIPT.md)
 
 ## Known limitations
 

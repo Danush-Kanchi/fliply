@@ -47,4 +47,4 @@ Codex deployed the app with Wrangler. The first deployment reported the preview 
 
 The application was built and deployed before the first Git commit. Codex then organized the existing files into commits by feature, added the project to GitHub and checked the resulting CI runs. The commit timestamps record when the files were committed. The conversation documents the original order of development.
 
-This is a summary of the collaboration. The full conversation export is a separate submission item.
+[Read the Codex conversation](AI_TRANSCRIPT.md) for the original prompts, responses and progress updates.
